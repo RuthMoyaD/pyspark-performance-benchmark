@@ -6,11 +6,11 @@ This project is a local benchmark built with PySpark to compare the performance 
 
 The benchmark was originally tested on Windows, but large RDD actions repeatedly stalled during execution. Moving the workflow to WSL2 with Ubuntu solved the issue completely. The final setup runs on Python 3.12.16 inside a virtual environment (`venv_wsl`), OpenJDK 17, and PySpark 3.5.3, executed through Jupyter Notebooks in VS Code.
 
-![Spark Setup](/pyspark-performance-benchmark/docs/01_spark_setup.jpg)
+![Spark Setup](docs/01_spark_setup.jpg)
 
 ## Repository Structure
 
-The notebook containing all the benchmark code and outputs is located at `notebooks/pyspark_benchmark.ipynb`. Local datasets (`data/raw/` and `data/output/`) and the virtual environment (`venv_wsl/`) are excluded from version control through `.gitignore`. Benchmark screenshots are stored in `docs/screenshots/`.
+The notebook containing all the benchmark code and outputs is located at `notebooks/pyspark_benchmark.ipynb`. Local datasets (`data/raw/` and `data/output/`) and the virtual environment (`venv_wsl/`) are excluded from version control through `.gitignore`. Benchmark screenshots are stored in `docs/`.
 
 ## RDD vs DataFrame Benchmark
 
@@ -24,7 +24,7 @@ To compare both APIs, the same three operations were timed with `time.perf_count
 
 DataFrames were consistently faster than RDDs across all three queries. With RDDs, every line is parsed and processed in Python workers after being serialized from the JVM, while DataFrames delegate execution directly to Spark's JVM engine over typed columns.
 
-![RDD vs DataFrame Times](/pyspark-performance-benchmark/docs/02_rdd_vs_dataframe_times.jpg)
+![RDD vs DataFrame Times](docs/02_rdd_vs_dataframe_times.jpg)
 
 ## CSV vs Parquet Benchmark
 
@@ -37,9 +37,9 @@ After loading the dataset into a DataFrame, it was written back to disk in both 
 
 Parquet reduced disk usage by roughly 5x compared to CSV and was over 12x faster to read back. In a real data pipeline, storing intermediate or analytical tables in Parquet directly lowers storage costs and speeds up downstream queries.
 
-![Disk Size Comparison](/pyspark-performance-benchmark/docs/03_disk_size_comparison.jpg)
+![Disk Size Comparison](docs/03_disk_size_comparison.jpg)
 
-![Read Performance CSV vs Parquet](/pyspark-performance-benchmark/docs/04_read_performance_csv_vs_parquet.jpg)
+![Read Performance CSV vs Parquet](docs/04_read_performance_csv_vs_parquet.jpg)
 
 ## How to Run
 
